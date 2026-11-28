@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmerFriend | Smart Agriculture</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f8f2;color:#263b2b}
+header{background:#145c32;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:17px;font-size:14px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#145c32,#55a65e);color:white}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{line-height:1.6}
+.search{margin-top:23px;padding:14px;width:min(90%,400px);border:0;border-radius:8px;font-size:15px}
+section{padding:40px 6%}
+h2{color:#176b38;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:13px;padding:22px;box-shadow:0 3px 14px #00000010}
+.card h3{color:#176b38;margin:12px 0}
+.card p{line-height:1.6;color:#56645a;font-size:14px}
+.emoji{font-size:38px}
+button{border:0;border-radius:7px;padding:11px 16px;background:#19743d;color:white;cursor:pointer;font-weight:bold;margin-top:15px}
+button:hover{background:#10552c}
+.details{display:none;background:#e9f4e9;padding:15px;border-radius:9px;margin-top:15px;line-height:1.7;font-size:14px}
+.tips{background:#e6f2e6;border-left:5px solid #238347;padding:20px;line-height:1.8;border-radius:8px}
+a{color:#176b38}
+footer{background:#145c32;color:white;text-align:center;padding:25px;margin-top:20px}
+@media(max-width:600px){header{flex-direction:column;gap:14px}nav a{margin:0 6px}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🌱 FarmerFriend</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#crops">Crops</a>
+<a href="#tips">Tips</a>
+<a href="#schemes">Schemes</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to FarmerFriend</h1>
+<p>Your smart companion for better farming and a better future.</p>
+<p>Learn about crops, soil, irrigation and agricultural resources.</p>
+<input class="search" id="search" placeholder="Search for a crop..." oninput="searchCrops()">
+</div>
+
+<section id="crops">
+<h2>🌾 Explore Crop Information</h2>
+<div class="grid" id="cropGrid">
+
+<div class="card" data-name="rice paddy">
+<div class="emoji">🌾</div>
+<h3>Rice</h3>
+<p>A major food crop cultivated in many regions of India.</p>
+<button onclick="showDetails('rice')">Explore Rice</button>
+<div class="details" id="rice">
+<strong>Growing conditions:</strong> Warm climate and adequate water.<br>
+<strong>Soil:</strong> Suitable fertile soil with good water retention.<br>
+<strong>Care:</strong> Maintain appropriate irrigation and monitor weeds.<br>
+<strong>Harvest:</strong> Harvest when grains reach maturity.<br>
+<strong>Common concerns:</strong> Blast and bacterial leaf blight.
+</div>
+</div>
+
+<div class="card" data-name="cotton">
+<div class="emoji">☁️</div>
+<h3>Cotton</h3>
+<p>An important commercial crop used in textile production.</p>
+<button onclick="showDetails('cotton')">Explore Cotton</button>
+<div class="details" id="cotton">
+<strong>Growing conditions:</strong> Warm climate and suitable rainfall.<br>
+<strong>Soil:</strong> Well-drained soil, including suitable black soils.<br>
+<strong>Care:</strong> Monitor moisture, weeds and pests.<br>
+<strong>Harvest:</strong> Pick mature, open cotton bolls.<br>
+<strong>Common concerns:</strong> Bollworms and bacterial blight.
+</div>
+</div>
+
+<div class="card" data-name="groundnut">
+<div class="emoji">🥜</div>
+<h3>Groundnut</h3>
+<p>An important oilseed and food crop grown in India.</p>
+<button onclick="showDetails('groundnut')">Explore Groundnut</button>
+<div class="details" id="groundnut">
+<strong>Growing conditions:</strong> Warm conditions and suitable rainfall.<br>
+<strong>Soil:</strong> Loose, well-drained sandy loam soil.<br>
+<strong>Care:</strong> Avoid waterlogging and maintain soil health.<br>
+<strong>Harvest:</strong> Harvest when pods mature.<br>
+<strong>Common concerns:</strong> Leaf spot and stem rot.
+</div>
+</div>
+
+<div class="card" data-name="chilli chili">
+<div class="emoji">🌶️</div>
+<h3>Chilli</h3>
+<p>A popular spice crop grown for its fruits.</p>
+<button onclick="showDetails('chilli')">Explore Chilli</button>
+<div class="details" id="chilli">
+<strong>Growing conditions:</strong> Warm conditions and suitable sunlight.<br>
+<strong>Soil:</strong> Fertile, well-drained soil.<br>
+<strong>Care:</strong> Monitor pests and provide suitable irrigation.<br>
+<strong>Harvest:</strong> Pick fruits according to the intended use.<br>
+<strong>Common concerns:</strong> Anthracnose and leaf curl disease.
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="weather">
+<h2>🌦️ Live Weather Dashboard</h2>
+<div class="card">
+  <h3>Check Your Local Weather</h3>
+  <p>Enter your city to see current weather conditions.</p>
+  <input id="city" placeholder="Enter city name"
+  style="padding:12px;width:70%;max-width:300px;margin-top:15px;border:1px solid #ccc;border-radius:7px">
+  <button onclick="getWeather()">Search Weather</button>
+  <div id="weatherResult" style="margin-top:20px;line-height:2">
+    Weather information will appear here.
+  </div>
+</div>
+</section>
+
+<section id="market" class="section">
+  <h2>📈 Crop Market Price Dashboard</h2>
+  <p>Explore sample crop prices per quintal.</p>
+
+  <p style="color:#c0392b;font-weight:bold;">
+    Note: These are demonstration prices, not live market rates.
+  </p>
+
+  <input
+    type="text"
+    id="marketSearch"
+    placeholder="Search crop or market..."
+    oninput="filterMarketPrices()"
+  >
+
+  <div id="marketPrices"></div>
+</section>
+
+
+<section id="tips" style="padding:30px 15px;">
+  <h2>🌱 Smart Farming Tips</h2>
+  <p>Simple ideas for better and more sustainable farming.</p>
+
+  <input
+    type="text"
+    id="tipSearch"
+    placeholder="Search farming tips..."
+    oninput="filterFarmingTips()"
+    style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;"
+  >
+
+  <div id="farmingTips">
+
+    <div class="tip-card" style="background:#f0f8f0;padding:16px;margin:15px 0;border-radius:12px;">
+      <h3>🌦️ Seasonal Farming</h3>
+      <ul>
+        <li>Choose crops suitable for your local climate and season.</li>
+        <li>Check weather forecasts before important farm activities.</li>
+        <li>Use good-quality seeds recommended for your region.</li>
+        <li>Maintain proper drainage during heavy rainfall.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card" style="background:#eef7ff;padding:16px;margin:15px 0;border-radius:12px;">
+      <h3>💧 Water-Saving Methods</h3>
+      <ul>
+        <li>Consider drip irrigation where suitable.</li>
+        <li>Use dry leaves or straw as mulch to conserve soil moisture.</li>
+        <li>Avoid unnecessary over-irrigation.</li>
+        <li>Maintain field bunds to reduce water loss.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card" style="background:#f5f0ff;padding:16px;margin:15px 0;border-radius:12px;">
+      <h3>🌿 Organic Farming</h3>
+      <ul>
+        <li>Use well-prepared compost or vermicompost.</li>
+        <li>Try crop rotation to support soil health.</li>
+        <li>Use green manure where suitable.</li>
+        <li>Combine organic methods with soil-test-based nutrient management.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card" style="background:#fff5e9;padding:16px;margin:15px 0;border-radius:12px;">
+      <h3>🐛 Smart Pest Management</h3>
+      <ul>
+        <li>Inspect crops regularly for pest problems.</li>
+        <li>Use suitable pest-resistant crop varieties.</li>
+        <li>Encourage beneficial insects where possible.</li>
+        <li>Get local agricultural advice before choosing pest-control products.</li>
+      </ul>
+    </div>
+
+    <div class="tip-card" style="background:#f0f8f0;padding:16px;margin:15px 0;border-radius:12px;">
+      <h3>🚜 Modern Farming Technology</h3>
+      <ul>
+        <li>Use weather apps for planning farm activities.</li>
+        <li>Explore soil testing to understand nutrient needs.</li>
+        <li>Consider suitable farm machinery to save time.</li>
+        <li>Keep records of farming costs and crop production.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p style="font-size:13px;color:#666;">
+    Note: Farming practices should be adapted to the crop, soil,
+    weather and advice from local agricultural experts.
+  </p>
+</section>
+
+
+
+<section id="schemes" style="padding:30px 15px;">
+  <h2>🇮🇳 Government Schemes for Farmers</h2>
+  <p>Explore government schemes that support Indian farmers.</p>
+
+  <div style="background:#f0f8f0;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>🌾 PM-KISAN Samman Nidhi</h3>
+    <p><b>Benefit:</b> ₹6,000 per year for eligible farmer families, paid in three instalments of ₹2,000.</p>
+    <p><b>Eligibility:</b> Landholding farmer families meeting the scheme rules and exclusions.</p>
+    <p><b>Important:</b> Eligible registered farmers must complete e-KYC.</p>
+    <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">
+      Visit Official PM-KISAN Website →
+    </a>
+  </div>
+
+  <div style="background:#f0f8f0;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>🌱 Soil Health Card Scheme</h3>
+    <p><b>Benefit:</b> Provides information about soil nutrients and recommendations for suitable fertilizers.</p>
+    <p><b>Eligibility:</b> Farmers across India can use the scheme.</p>
+    <p><b>How to get it:</b> Contact your local Agriculture Officer for soil testing.</p>
+    <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener">
+      Visit Soil Health Card Portal →
+    </a>
+  </div>
+
+  <div style="background:#f0f8f0;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>🌧️ PM Fasal Bima Yojana</h3>
+    <p><b>Benefit:</b> Crop insurance protection against specified crop losses due to covered risks.</p>
+    <p><b>Eligibility:</b> Farmers growing notified crops in notified areas with an insurable interest.</p>
+    <p><b>How to apply:</b> Check your crop, area and enrolment dates on the official portal.</p>
+    <a href="https://pmfby.gov.in/" target="_blank" rel="noopener">
+      Visit PMFBY Official Website →
+    </a>
+  </div>
+
+  <p style="font-size:13px;color:#666;">
+    Note: Eligibility, application requirements and deadlines can vary.
+    Always verify details on official government websites.
+  </p>
+</section>
+
+
+<footer>
+<h3>🌱 FarmerFriend</h3>
+<p>Supporting Farmers Through Technology</p>
+<p>Academic Culmination Project</p>
+</footer>
+
+<script>
+function showDetails(id){
+let box=document.getElementById(id);
+box.style.display=box.style.display==="block"?"none":"block";
+}
+function searchCrops(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#cropGrid .card").forEach(card=>{
+card.style.display=card.dataset.name.includes(value)?"block":"none";
+});
+}
+  
+async function getWeather(){
+ const city=document.getElementById("city").value.trim();
+ const result=document.getElementById("weatherResult");
+
+ if(!city){
+   result.innerHTML="Please enter a city name.";
+   return;
+ }
+
+ result.innerHTML="Loading weather...";
+
+ try{
+   const geo=await fetch(
+    "https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json"
+   );
+   const location=await geo.json();
+
+   if(!location.results || location.results.length===0){
+     result.innerHTML="City not found. Please try another city.";
+     return;
+   }
+
+   const place=location.results[0];
+
+   const response=await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&timezone=auto`
+   );
+
+   const data=await response.json();
+   const w=data.current;
+
+   const conditions={
+    0:"Clear Sky",
+    1:"Mainly Clear",
+    2:"Partly Cloudy",
+    3:"Overcast",
+    45:"Foggy",
+    48:"Foggy",
+    51:"Light Drizzle",
+    53:"Drizzle",
+    55:"Heavy Drizzle",
+    61:"Light Rain",
+    63:"Rain",
+    65:"Heavy Rain",
+    71:"Light Snow",
+    73:"Snow",
+    75:"Heavy Snow",
+    80:"Rain Showers",
+    81:"Rain Showers",
+    82:"Heavy Rain Showers",
+    95:"Thunderstorm"
+   };
+
+   result.innerHTML=`
+    <h2>📍 ${place.name}, ${place.country}</h2>
+    <h1 style="font-size:42px;color:#176b38">
+    ${w.temperature_2m}°C</h1>
+    <h3>${conditions[w.weather_code] || "Current Conditions"}</h3>
+    <p>🌡️ Feels Like: ${w.apparent_temperature}°C</p>
+    <p>💧 Humidity: ${w.relative_humidity_2m}%</p>
+    <p>💨 Wind Speed: ${w.wind_speed_10m} km/h</p>
+    <p>🕒 Updated: ${w.time.replace("T"," ")}</p>
+    <small>Source: Open-Meteo</small>
+   `;
+ }catch(error){
+   result.innerHTML="Unable to load weather. Check your internet connection and try again.";
+ }
+}
+const marketData = [
+  { crop: "Rice", market: "Kadapa", price: 2400 },
+  { crop: "Cotton", market: "Guntur", price: 7200 },
+  { crop: "Groundnut", market: "Anantapur", price: 6100 },
+  { crop: "Chilli", market: "Guntur", price: 12500 }
+];
+
+function filterMarketPrices() {
+  const search = document
+    .getElementById("marketSearch")
+    .value.toLowerCase();
+
+  const results = marketData.filter(item =>
+    item.crop.toLowerCase().includes(search) ||
+    item.market.toLowerCase().includes(search)
+  );
+
+  const container = document.getElementById("marketPrices");
+
+  if (results.length === 0) {
+    container.innerHTML = "<p>No matching crops found.</p>";
+    return;
+  }
+
+  container.innerHTML = results.map(item => `
+    <div style="
+      background:#f0f8f0;
+      padding:15px;
+      margin:12px 0;
+      border-radius:10px;
+      border-left:5px solid green;
+    ">
+      <h3>${item.crop}</h3>
+      <p>Market: ${item.market}</p>
+      <h3>₹${item.price.toLocaleString("en-IN")} / quintal</h3>
+      <small>Sample demonstration price</small>
+    </div>
+  `).join("");
+}
+
+filterMarketPrices();
+
+</script>
+
+</body>
+</html>
